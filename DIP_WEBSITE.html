@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital Image Processing – MCQ Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .page { max-width: 900px; margin: auto; padding: 16px; }
+    h1 { text-align: center; margin-bottom: 10px; }
+    .intro { text-align: center; color: #444; margin-bottom: 20px; }
+    .card {
+        background: white; padding: 16px; margin-bottom: 14px;
+        border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .question-text { font-weight: bold; margin-bottom: 8px; }
+    .quiz-option { display: block; padding: 5px 8px; border-radius: 8px; margin-bottom: 4px; cursor: pointer; }
+    .quiz-option.correct { background: #e8f5e9; border: 1px solid #2e7d32; }
+    .quiz-option.incorrect { background: #ffebee; border: 1px solid #c62828; }
+    .check-btn {
+        padding: 6px 12px; border-radius: 14px; border: none;
+        background: #1976d2; color: white; cursor: pointer; margin-top: 6px;
+    }
+</style>
+
+<script>
+function checkAnswer(id, correct) {
+    const card = document.getElementById(id);
+    const options = card.querySelectorAll('.quiz-option');
+    let selected = null;
+
+    options.forEach(opt => {
+        if (opt.querySelector('input').checked) {
+            selected = opt.getAttribute('data-letter');
+        }
+    });
+
+    const result = card.querySelector('.result');
+
+    if (!selected) {
+        result.innerHTML = "Select an answer";
+        result.style.color = "#b71c1c";
+        return;
+    }
+
+    options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+
+    options.forEach(opt => {
+        if (opt.getAttribute('data-letter') === selected) {
+            if (selected === correct) {
+                opt.classList.add('correct');
+                result.innerHTML = "✔ Correct";
+                result.style.color = "#1b5e20";
+            } else {
+                opt.classList.add('incorrect');
+                result.innerHTML = "✘ Wrong — correct answer: " + correct;
+                result.style.color = "#c62828";
+            }
+        }
+    });
+}
+</script>
+</head>
+
+<body>
+<div class="page">
+<h1>Digital Image Processing – 50 MCQ Quiz</h1>
+<p class="intro">Tap an answer and click CHECK. Green = correct, Red = incorrect.</p>
+
+<div class="card" id="q1">
+<div class="question-text">Q1. The main purpose of digital image processing is:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q1' value='A'> A. Reduce file size</label><label class='quiz-option' data-letter='B'><input type='radio' name='q1' value='B'> B. Improve image visibility</label><label class='quiz-option' data-letter='C'><input type='radio' name='q1' value='C'> C. Change patient info</label><label class='quiz-option' data-letter='D'><input type='radio' name='q1' value='D'> D. Control exposure</label>
+<button class="check-btn" onclick="checkAnswer('q1','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q2">
+<div class="question-text">Q2. Spatial resolution is primarily determined by:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q2' value='A'> A. Pixel size</label><label class='quiz-option' data-letter='B'><input type='radio' name='q2' value='B'> B. Histogram</label><label class='quiz-option' data-letter='C'><input type='radio' name='q2' value='C'> C. Noise reduction</label><label class='quiz-option' data-letter='D'><input type='radio' name='q2' value='D'> D. Window level</label>
+<button class="check-btn" onclick="checkAnswer('q2','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q3">
+<div class="question-text">Q3. Bit depth determines:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q3' value='A'> A. Sharpness</label><label class='quiz-option' data-letter='B'><input type='radio' name='q3' value='B'> B. Number of gray shades</label><label class='quiz-option' data-letter='C'><input type='radio' name='q3' value='C'> C. Pixel pitch</label><label class='quiz-option' data-letter='D'><input type='radio' name='q3' value='D'> D. EI</label>
+<button class="check-btn" onclick="checkAnswer('q3','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q4">
+<div class="question-text">Q4. A LUT (Look-Up Table) is used for:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q4' value='A'> A. Exposure settings</label><label class='quiz-option' data-letter='B'><input type='radio' name='q4' value='B'> B. Adjusting image contrast</label><label class='quiz-option' data-letter='C'><input type='radio' name='q4' value='C'> C. Calibration</label><label class='quiz-option' data-letter='D'><input type='radio' name='q4' value='D'> D. Reduce scatter</label>
+<button class="check-btn" onclick="checkAnswer('q4','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q5">
+<div class="question-text">Q5. Noise reduction algorithms improve:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q5' value='A'> A. Spatial resolution</label><label class='quiz-option' data-letter='B'><input type='radio' name='q5' value='B'> B. SNR</label><label class='quiz-option' data-letter='C'><input type='radio' name='q5' value='C'> C. Pixel pitch</label><label class='quiz-option' data-letter='D'><input type='radio' name='q5' value='D'> D. Histogram width</label>
+<button class="check-btn" onclick="checkAnswer('q5','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q6">
+<div class="question-text">Q6. Window width controls:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q6' value='A'> A. Brightness</label><label class='quiz-option' data-letter='B'><input type='radio' name='q6' value='B'> B. Contrast</label><label class='quiz-option' data-letter='C'><input type='radio' name='q6' value='C'> C. Matrix size</label><label class='quiz-option' data-letter='D'><input type='radio' name='q6' value='D'> D. Pixel depth</label>
+<button class="check-btn" onclick="checkAnswer('q6','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q7">
+<div class="question-text">Q7. Window level adjusts:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q7' value='A'> A. Brightness</label><label class='quiz-option' data-letter='B'><input type='radio' name='q7' value='B'> B. Contrast</label><label class='quiz-option' data-letter='C'><input type='radio' name='q7' value='C'> C. Sharpness</label><label class='quiz-option' data-letter='D'><input type='radio' name='q7' value='D'> D. Histogram</label>
+<button class="check-btn" onclick="checkAnswer('q7','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q8">
+<div class="question-text">Q8. Interpolation is used for:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q8' value='A'> A. Adding noise</label><label class='quiz-option' data-letter='B'><input type='radio' name='q8' value='B'> B. Estimating missing pixel values</label><label class='quiz-option' data-letter='C'><input type='radio' name='q8' value='C'> C. Histogram equalization</label><label class='quiz-option' data-letter='D'><input type='radio' name='q8' value='D'> D. EI adjustment</label>
+<button class="check-btn" onclick="checkAnswer('q8','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q9">
+<div class="question-text">Q9. Edge enhancement increases:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q9' value='A'> A. Noise</label><label class='quiz-option' data-letter='B'><input type='radio' name='q9' value='B'> B. Sharpness</label><label class='quiz-option' data-letter='C'><input type='radio' name='q9' value='C'> C. Brightness</label><label class='quiz-option' data-letter='D'><input type='radio' name='q9' value='D'> D. Sampling rate</label>
+<button class="check-btn" onclick="checkAnswer('q9','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q10">
+<div class="question-text">Q10. Smoothing filters reduce:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q10' value='A'> A. Sharpness</label><label class='quiz-option' data-letter='B'><input type='radio' name='q10' value='B'> B. Noise</label><label class='quiz-option' data-letter='C'><input type='radio' name='q10' value='C'> C. Brightness</label><label class='quiz-option' data-letter='D'><input type='radio' name='q10' value='D'> D. Pixel size</label>
+<button class="check-btn" onclick="checkAnswer('q10','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q11">
+<div class="question-text">Q11. Histogram equalization:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q11' value='A'> A. Increases contrast</label><label class='quiz-option' data-letter='B'><input type='radio' name='q11' value='B'> B. Decreases noise</label><label class='quiz-option' data-letter='C'><input type='radio' name='q11' value='C'> C. Changes resolution</label><label class='quiz-option' data-letter='D'><input type='radio' name='q11' value='D'> D. Removes artifacts</label>
+<button class="check-btn" onclick="checkAnswer('q11','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q12">
+<div class="question-text">Q12. A LUT modifies:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q12' value='A'> A. Pixel size</label><label class='quiz-option' data-letter='B'><input type='radio' name='q12' value='B'> B. Contrast curve</label><label class='quiz-option' data-letter='C'><input type='radio' name='q12' value='C'> C. Matrix values</label><label class='quiz-option' data-letter='D'><input type='radio' name='q12' value='D'> D. Exposure</label>
+<button class="check-btn" onclick="checkAnswer('q12','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q13">
+<div class="question-text">Q13. Fourier transform converts:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q13' value='A'> A. Spatial → frequency domain</label><label class='quiz-option' data-letter='B'><input type='radio' name='q13' value='B'> B. Image → sound</label><label class='quiz-option' data-letter='C'><input type='radio' name='q13' value='C'> C. Bits → pixels</label><label class='quiz-option' data-letter='D'><input type='radio' name='q13' value='D'> D. Histogram → LUT</label>
+<button class="check-btn" onclick="checkAnswer('q13','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q14">
+<div class="question-text">Q14. Purpose of image sampling:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q14' value='A'> A. Convert analog→digital</label><label class='quiz-option' data-letter='B'><input type='radio' name='q14' value='B'> B. Increase noise</label><label class='quiz-option' data-letter='C'><input type='radio' name='q14' value='C'> C. Improve contrast</label><label class='quiz-option' data-letter='D'><input type='radio' name='q14' value='D'> D. Reduce detail</label>
+<button class="check-btn" onclick="checkAnswer('q14','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q15">
+<div class="question-text">Q15. Increasing matrix size:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q15' value='A'> A. Decreases resolution</label><label class='quiz-option' data-letter='B'><input type='radio' name='q15' value='B'> B. Increases resolution</label><label class='quiz-option' data-letter='C'><input type='radio' name='q15' value='C'> C. Increases noise</label><label class='quiz-option' data-letter='D'><input type='radio' name='q15' value='D'> D. Reduces edges</label>
+<button class="check-btn" onclick="checkAnswer('q15','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q16">
+<div class="question-text">Q16. A histogram shows:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q16' value='A'> A. Resolution over time</label><label class='quiz-option' data-letter='B'><input type='radio' name='q16' value='B'> B. Pixel value distribution</label><label class='quiz-option' data-letter='C'><input type='radio' name='q16' value='C'> C. Dose</label><label class='quiz-option' data-letter='D'><input type='radio' name='q16' value='D'> D. Sharpness</label>
+<button class="check-btn" onclick="checkAnswer('q16','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q17">
+<div class="question-text">Q17. Image smoothing causes:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q17' value='A'> A. Less noise but reduced detail</label><label class='quiz-option' data-letter='B'><input type='radio' name='q17' value='B'> B. More edges</label><label class='quiz-option' data-letter='C'><input type='radio' name='q17' value='C'> C. Increased brightness</label><label class='quiz-option' data-letter='D'><input type='radio' name='q17' value='D'> D. More contrast</label>
+<button class="check-btn" onclick="checkAnswer('q17','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q18">
+<div class="question-text">Q18. Unsharp masking:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q18' value='A'> A. Removes grids</label><label class='quiz-option' data-letter='B'><input type='radio' name='q18' value='B'> B. Enhances edges</label><label class='quiz-option' data-letter='C'><input type='radio' name='q18' value='C'> C. Reduces scatter</label><label class='quiz-option' data-letter='D'><input type='radio' name='q18' value='D'> D. Increases EI</label>
+<button class="check-btn" onclick="checkAnswer('q18','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q19">
+<div class="question-text">Q19. A kernel is a:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q19' value='A'> A. Pixel</label><label class='quiz-option' data-letter='B'><input type='radio' name='q19' value='B'> B. Processing matrix</label><label class='quiz-option' data-letter='C'><input type='radio' name='q19' value='C'> C. Color filter</label><label class='quiz-option' data-letter='D'><input type='radio' name='q19' value='D'> D. Histogram tool</label>
+<button class="check-btn" onclick="checkAnswer('q19','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q20">
+<div class="question-text">Q20. Increasing bit depth:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q20' value='A'> A. Improves contrast resolution</label><label class='quiz-option' data-letter='B'><input type='radio' name='q20' value='B'> B. Reduces resolution</label><label class='quiz-option' data-letter='C'><input type='radio' name='q20' value='C'> C. Increases noise</label><label class='quiz-option' data-letter='D'><input type='radio' name='q20' value='D'> D. Reduces sampling</label>
+<button class="check-btn" onclick="checkAnswer('q20','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q21">
+<div class="question-text">Q21. Aliasing occurs when:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q21' value='A'> A. Sampling too low</label><label class='quiz-option' data-letter='B'><input type='radio' name='q21' value='B'> B. Histogram right shift</label><label class='quiz-option' data-letter='C'><input type='radio' name='q21' value='C'> C. Bit depth increases</label><label class='quiz-option' data-letter='D'><input type='radio' name='q21' value='D'> D. Window width decreases</label>
+<button class="check-btn" onclick="checkAnswer('q21','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q22">
+<div class="question-text">Q22. Nyquist frequency is:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q22' value='A'> A. Twice sampling</label><label class='quiz-option' data-letter='B'><input type='radio' name='q22' value='B'> B. Half sampling</label><label class='quiz-option' data-letter='C'><input type='radio' name='q22' value='C'> C. A filter</label><label class='quiz-option' data-letter='D'><input type='radio' name='q22' value='D'> D. A noise measure</label>
+<button class="check-btn" onclick="checkAnswer('q22','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q23">
+<div class="question-text">Q23. Increasing window width:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q23' value='A'> A. Reduces contrast</label><label class='quiz-option' data-letter='B'><input type='radio' name='q23' value='B'> B. Increases contrast</label><label class='quiz-option' data-letter='C'><input type='radio' name='q23' value='C'> C. Sharpens edges</label><label class='quiz-option' data-letter='D'><input type='radio' name='q23' value='D'> D. Reduces noise</label>
+<button class="check-btn" onclick="checkAnswer('q23','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q24">
+<div class="question-text">Q24. Segmentation identifies:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q24' value='A'> A. ROI</label><label class='quiz-option' data-letter='B'><input type='radio' name='q24' value='B'> B. Resizes images</label><label class='quiz-option' data-letter='C'><input type='radio' name='q24' value='C'> C. Increases EI</label><label class='quiz-option' data-letter='D'><input type='radio' name='q24' value='D'> D. Sharpens edges</label>
+<button class="check-btn" onclick="checkAnswer('q24','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q25">
+<div class="question-text">Q25. Low-pass filter removes:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q25' value='A'> A. High-frequency detail</label><label class='quiz-option' data-letter='B'><input type='radio' name='q25' value='B'> B. Low-frequency detail</label><label class='quiz-option' data-letter='C'><input type='radio' name='q25' value='C'> C. Noise only</label><label class='quiz-option' data-letter='D'><input type='radio' name='q25' value='D'> D. Pixel data</label>
+<button class="check-btn" onclick="checkAnswer('q25','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q26">
+<div class="question-text">Q26. High-pass filter enhances:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q26' value='A'> A. Edges</label><label class='quiz-option' data-letter='B'><input type='radio' name='q26' value='B'> B. Brightness</label><label class='quiz-option' data-letter='C'><input type='radio' name='q26' value='C'> C. Noise</label><label class='quiz-option' data-letter='D'><input type='radio' name='q26' value='D'> D. Smooth areas</label>
+<button class="check-btn" onclick="checkAnswer('q26','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q27">
+<div class="question-text">Q27. Rescaling adjusts:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q27' value='A'> A. Pixel pitch</label><label class='quiz-option' data-letter='B'><input type='radio' name='q27' value='B'> B. Brightness</label><label class='quiz-option' data-letter='C'><input type='radio' name='q27' value='C'> C. Exposure</label><label class='quiz-option' data-letter='D'><input type='radio' name='q27' value='D'> D. Resolution</label>
+<button class="check-btn" onclick="checkAnswer('q27','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q28">
+<div class="question-text">Q28. DRC compresses:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q28' value='A'> A. Dynamic range</label><label class='quiz-option' data-letter='B'><input type='radio' name='q28' value='B'> B. Scatter</label><label class='quiz-option' data-letter='C'><input type='radio' name='q28' value='C'> C. Bone contrast</label><label class='quiz-option' data-letter='D'><input type='radio' name='q28' value='D'> D. Soft tissue absorption</label>
+<button class="check-btn" onclick="checkAnswer('q28','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q29">
+<div class="question-text">Q29. Equalization improves:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q29' value='A'> A. Noise</label><label class='quiz-option' data-letter='B'><input type='radio' name='q29' value='B'> B. Contrast</label><label class='quiz-option' data-letter='C'><input type='radio' name='q29' value='C'> C. Pixel pitch</label><label class='quiz-option' data-letter='D'><input type='radio' name='q29' value='D'> D. DQE</label>
+<button class="check-btn" onclick="checkAnswer('q29','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q30">
+<div class="question-text">Q30. Image inversion helps:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q30' value='A'> A. Highlight structures</label><label class='quiz-option' data-letter='B'><input type='radio' name='q30' value='B'> B. Exposure</label><label class='quiz-option' data-letter='C'><input type='radio' name='q30' value='C'> C. Noise</label><label class='quiz-option' data-letter='D'><input type='radio' name='q30' value='D'> D. SID</label>
+<button class="check-btn" onclick="checkAnswer('q30','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q31">
+<div class="question-text">Q31. Gamma correction adjusts:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q31' value='A'> A. Mid-tones</label><label class='quiz-option' data-letter='B'><input type='radio' name='q31' value='B'> B. Pixel size</label><label class='quiz-option' data-letter='C'><input type='radio' name='q31' value='C'> C. kVp</label><label class='quiz-option' data-letter='D'><input type='radio' name='q31' value='D'> D. Grid ratio</label>
+<button class="check-btn" onclick="checkAnswer('q31','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q32">
+<div class="question-text">Q32. Digital images are composed of:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q32' value='A'> A. Voxels</label><label class='quiz-option' data-letter='B'><input type='radio' name='q32' value='B'> B. Pixels</label><label class='quiz-option' data-letter='C'><input type='radio' name='q32' value='C'> C. Bits</label><label class='quiz-option' data-letter='D'><input type='radio' name='q32' value='D'> D. Waves</label>
+<button class="check-btn" onclick="checkAnswer('q32','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q33">
+<div class="question-text">Q33. Increasing sampling frequency:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q33' value='A'> A. Increases resolution</label><label class='quiz-option' data-letter='B'><input type='radio' name='q33' value='B'> B. Increases noise</label><label class='quiz-option' data-letter='C'><input type='radio' name='q33' value='C'> C. Decreases contrast</label><label class='quiz-option' data-letter='D'><input type='radio' name='q33' value='D'> D. Decreases sharpness</label>
+<button class="check-btn" onclick="checkAnswer('q33','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q34">
+<div class="question-text">Q34. Undersampling causes:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q34' value='A'> A. Aliasing</label><label class='quiz-option' data-letter='B'><input type='radio' name='q34' value='B'> B. Overshoot</label><label class='quiz-option' data-letter='C'><input type='radio' name='q34' value='C'> C. Noise</label><label class='quiz-option' data-letter='D'><input type='radio' name='q34' value='D'> D. Blur</label>
+<button class="check-btn" onclick="checkAnswer('q34','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q35">
+<div class="question-text">Q35. Over-smoothing causes:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q35' value='A'> A. More detail</label><label class='quiz-option' data-letter='B'><input type='radio' name='q35' value='B'> B. Blurred edges</label><label class='quiz-option' data-letter='C'><input type='radio' name='q35' value='C'> C. Higher contrast</label><label class='quiz-option' data-letter='D'><input type='radio' name='q35' value='D'> D. Sharper bones</label>
+<button class="check-btn" onclick="checkAnswer('q35','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q36">
+<div class="question-text">Q36. Dynamic range refers to:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q36' value='A'> A. Exposure range</label><label class='quiz-option' data-letter='B'><input type='radio' name='q36' value='B'> B. Pixel pitch</label><label class='quiz-option' data-letter='C'><input type='radio' name='q36' value='C'> C. Bit depth</label><label class='quiz-option' data-letter='D'><input type='radio' name='q36' value='D'> D. kVp</label>
+<button class="check-btn" onclick="checkAnswer('q36','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q37">
+<div class="question-text">Q37. Denoising improves:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q37' value='A'> A. SNR</label><label class='quiz-option' data-letter='B'><input type='radio' name='q37' value='B'> B. SID</label><label class='quiz-option' data-letter='C'><input type='radio' name='q37' value='C'> C. Bit depth</label><label class='quiz-option' data-letter='D'><input type='radio' name='q37' value='D'> D. Magnification</label>
+<button class="check-btn" onclick="checkAnswer('q37','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q38">
+<div class="question-text">Q38. Edge maps highlight:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q38' value='A'> A. Boundaries</label><label class='quiz-option' data-letter='B'><input type='radio' name='q38' value='B'> B. Exposure</label><label class='quiz-option' data-letter='C'><input type='radio' name='q38' value='C'> C. Histogram</label><label class='quiz-option' data-letter='D'><input type='radio' name='q38' value='D'> D. Pixel pitch</label>
+<button class="check-btn" onclick="checkAnswer('q38','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q39">
+<div class="question-text">Q39. Edge enhancement disadvantage:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q39' value='A'> A. Increases noise</label><label class='quiz-option' data-letter='B'><input type='radio' name='q39' value='B'> B. Decreases contrast</label><label class='quiz-option' data-letter='C'><input type='radio' name='q39' value='C'> C. Decreases resolution</label><label class='quiz-option' data-letter='D'><input type='radio' name='q39' value='D'> D. Decreases EI</label>
+<button class="check-btn" onclick="checkAnswer('q39','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q40">
+<div class="question-text">Q40. Spatial frequency represents:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q40' value='A'> A. LUT</label><label class='quiz-option' data-letter='B'><input type='radio' name='q40' value='B'> B. Detail</label><label class='quiz-option' data-letter='C'><input type='radio' name='q40' value='C'> C. Pixel count</label><label class='quiz-option' data-letter='D'><input type='radio' name='q40' value='D'> D. Exposure</label>
+<button class="check-btn" onclick="checkAnswer('q40','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q41">
+<div class="question-text">Q41. Pixel value represents:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q41' value='A'> A. Noise</label><label class='quiz-option' data-letter='B'><input type='radio' name='q41' value='B'> B. Volume</label><label class='quiz-option' data-letter='C'><input type='radio' name='q41' value='C'> C. Brightness</label><label class='quiz-option' data-letter='D'><input type='radio' name='q41' value='D'> D. Frequency</label>
+<button class="check-btn" onclick="checkAnswer('q41','C')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q42">
+<div class="question-text">Q42. Smoothing filters:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q42' value='A'> A. Sharpen edges</label><label class='quiz-option' data-letter='B'><input type='radio' name='q42' value='B'> B. Reduce noise</label><label class='quiz-option' data-letter='C'><input type='radio' name='q42' value='C'> C. Reduce bit depth</label><label class='quiz-option' data-letter='D'><input type='radio' name='q42' value='D'> D. Increase size</label>
+<button class="check-btn" onclick="checkAnswer('q42','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q43">
+<div class="question-text">Q43. Histogram shift LEFT indicates:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q43' value='A'> A. Overexposure</label><label class='quiz-option' data-letter='B'><input type='radio' name='q43' value='B'> B. Underexposure</label><label class='quiz-option' data-letter='C'><input type='radio' name='q43' value='C'> C. High contrast</label><label class='quiz-option' data-letter='D'><input type='radio' name='q43' value='D'> D. Noise</label>
+<button class="check-btn" onclick="checkAnswer('q43','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q44">
+<div class="question-text">Q44. Histogram shift RIGHT indicates:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q44' value='A'> A. Overexposure</label><label class='quiz-option' data-letter='B'><input type='radio' name='q44' value='B'> B. Underexposure</label><label class='quiz-option' data-letter='C'><input type='radio' name='q44' value='C'> C. High contrast</label><label class='quiz-option' data-letter='D'><input type='radio' name='q44' value='D'> D. Low contrast</label>
+<button class="check-btn" onclick="checkAnswer('q44','B')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q45">
+<div class="question-text">Q45. EFR prevents:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q45' value='A'> A. Histogram errors</label><label class='quiz-option' data-letter='B'><input type='radio' name='q45' value='B'> B. Pixel drift</label><label class='quiz-option' data-letter='C'><input type='radio' name='q45' value='C'> C. Depth loss</label><label class='quiz-option' data-letter='D'><input type='radio' name='q45' value='D'> D. Noise</label>
+<button class="check-btn" onclick="checkAnswer('q45','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q46">
+<div class="question-text">Q46. ROI tool measures:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q46' value='A'> A. Noise</label><label class='quiz-option' data-letter='B'><input type='radio' name='q46' value='B'> B. SNR</label><label class='quiz-option' data-letter='C'><input type='radio' name='q46' value='C'> C. Pixel values</label><label class='quiz-option' data-letter='D'><input type='radio' name='q46' value='D'> D. SID</label>
+<button class="check-btn" onclick="checkAnswer('q46','C')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q47">
+<div class="question-text">Q47. Interpolation artifact:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q47' value='A'> A. Stair-step edges</label><label class='quiz-option' data-letter='B'><input type='radio' name='q47' value='B'> B. Motion blur</label><label class='quiz-option' data-letter='C'><input type='radio' name='q47' value='C'> C. Quantum mottle</label><label class='quiz-option' data-letter='D'><input type='radio' name='q47' value='D'> D. Ghosting</label>
+<button class="check-btn" onclick="checkAnswer('q47','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q48">
+<div class="question-text">Q48. Overexposure leads to:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q48' value='A'> A. Saturation</label><label class='quiz-option' data-letter='B'><input type='radio' name='q48' value='B'> B. Noise</label><label class='quiz-option' data-letter='C'><input type='radio' name='q48' value='C'> C. Undersampling</label><label class='quiz-option' data-letter='D'><input type='radio' name='q48' value='D'> D. Equalization</label>
+<button class="check-btn" onclick="checkAnswer('q48','A')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q49">
+<div class="question-text">Q49. Post-processing cannot fix:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q49' value='A'> A. Contrast</label><label class='quiz-option' data-letter='B'><input type='radio' name='q49' value='B'> B. Brightness</label><label class='quiz-option' data-letter='C'><input type='radio' name='q49' value='C'> C. Sharpness</label><label class='quiz-option' data-letter='D'><input type='radio' name='q49' value='D'> D. Motion blur</label>
+<button class="check-btn" onclick="checkAnswer('q49','D')">CHECK</button>
+<span class="result"></span>
+</div>
+
+<div class="card" id="q50">
+<div class="question-text">Q50. Reduce quantum mottle:</div>
+<label class='quiz-option' data-letter='A'><input type='radio' name='q50' value='A'> A. Decrease kVp</label><label class='quiz-option' data-letter='B'><input type='radio' name='q50' value='B'> B. Increase mAs</label><label class='quiz-option' data-letter='C'><input type='radio' name='q50' value='C'> C. Increase SID</label><label class='quiz-option' data-letter='D'><input type='radio' name='q50' value='D'> D. Use smoothing</label>
+<button class="check-btn" onclick="checkAnswer('q50','B')">CHECK</button>
+<span class="result"></span>
+</div>
+</div></body></html>
